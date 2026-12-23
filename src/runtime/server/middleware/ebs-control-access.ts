@@ -1,10 +1,9 @@
-import { defineEventHandler, sendNoContent, setHeaders } from 'h3'
-import { createError, useRuntimeConfig } from '#imports'
+import { createError, defineEventHandler, useRuntimeConfig } from 'nuxt/server'
 
 export default defineEventHandler((event) => {
-  const { twitchExt } = useRuntimeConfig(event)
+  const { twitchExt } = useRuntimeConfig()
 
-  if (!event.path.startsWith(`/api/${twitchExt.ebs.dirname}/`)) return
+  if (!event.url.pathname.startsWith(`/api/${twitchExt.ebs.dirname}/`)) return
 
   if (!twitchExt.clientId) {
     throw createError({
@@ -13,16 +12,13 @@ export default defineEventHandler((event) => {
     })
   }
 
-  setHeaders(event, {
-    'Access-Control-Allow-Origin': `https://${twitchExt.clientId}.ext-twitch.tv`,
-  })
+  event.res.headers.set('Access-Control-Allow-Origin', `https://${twitchExt.clientId}.ext-twitch.tv`)
 
-  if (event.method === 'OPTIONS') {
-    setHeaders(event, {
-      'Access-Control-Allow-Methods': twitchExt.ebs.preflight.allowMethods.join(', '),
-      'Access-Control-Allow-Headers': twitchExt.ebs.preflight.allowHeaders.join(', '),
-    })
+  if (event.req.method === 'OPTIONS') {
+    event.res.headers.set('Access-Control-Allow-Methods', twitchExt.ebs.preflight.allowMethods.join(', '))
+    event.res.headers.set('Access-Control-Allow-Headers', twitchExt.ebs.preflight.allowHeaders.join(', '))
 
-    return sendNoContent(event)
+    event.res.status = 204
+    return null
   }
 })

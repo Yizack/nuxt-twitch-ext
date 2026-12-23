@@ -1,4 +1,4 @@
-import type { HTTPHeaderName, HTTPMethod } from 'h3'
+import type { HTTPHeaderName, HTTPMethod } from 'nitro/h3'
 
 export interface NuxtTwitchExtOptions {
   /**

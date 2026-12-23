@@ -4,8 +4,9 @@ import { resolve } from 'node:path'
 import { defu } from 'defu'
 import { addImportsDir, addPlugin, addServerHandler, addServerImportsDir, addTypeTemplate, createResolver, defineNuxtModule, useNitro } from '@nuxt/kit'
 import { ZipArchive } from 'archiver'
-import type { ModuleOptions, NuxtTwitchExtOptions } from './types'
-import { disableModules } from './dependencies'
+import type { ModuleOptions, NuxtTwitchExtOptions } from './types.ts'
+import { disableModules } from './dependencies.ts'
+import pkg from '../package.json' with { type: 'json' }
 
 export type { ModuleOptions, NuxtTwitchExtOptions }
 
@@ -13,6 +14,10 @@ export default defineNuxtModule<NuxtTwitchExtOptions>({
   meta: {
     name: 'twitch-ext',
     configKey: 'twitchExt',
+    version: pkg.version,
+    compatibility: {
+      nuxt: '>=4.6.0',
+    },
   },
   defaults: {
     helperScript: 'https://extension-files.twitch.tv/helper/v1/twitch-ext.min.js',
@@ -122,14 +127,17 @@ export default defineNuxtModule<NuxtTwitchExtOptions>({
       nuxt.options.experimental.payloadExtraction = false
       nuxt.options.experimental.renderJsonPayloads = false
 
+      nuxt.options.nitro ||= {}
       nuxt.options.nitro.prerender ||= {}
-      nuxt.options.nitro.prerender.crawlLinks = false
       nuxt.options.nitro.prerender.autoSubfolderIndex = false
-      nuxt.options.nitro.prerender.ignore ||= []
-      nuxt.options.nitro.prerender.ignore.push('/200.html', '/404.html')
+
+      nuxt.options.prerender ||= {}
+      nuxt.options.prerender.crawlLinks = false
+      nuxt.options.prerender.ignore ||= []
+      nuxt.options.prerender.ignore.push('/200.html', '/404.html')
 
       if (!nuxt.options.ssr) {
-        nuxt.options.nitro.prerender.ignore.push('/index.html')
+        nuxt.options.prerender.ignore.push('/index.html')
       }
 
       nuxt.options.vite ||= {}

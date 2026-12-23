@@ -18,20 +18,20 @@ await setup({
 describe('production', () => {
   describe('panel', () => {
     it('expects /extension/panel to not exist', async () => {
-      await expect($fetch('/extension/panel')).rejects.toMatchObject({ statusCode: 404 })
+      await expect($fetch('/extension/panel')).rejects.toMatchObject({ status: 404 })
     })
   })
 
   describe('config', () => {
     it('expects /extension/config to not exist', async () => {
-      await expect($fetch('/extension/config')).rejects.toMatchObject({ statusCode: 404 })
+      await expect($fetch('/extension/config')).rejects.toMatchObject({ status: 404 })
     })
   })
 
   describe('ebs', () => {
     it('returns 401 for unauthorized requests', async () => {
       // unauthorized missing extension token in test
-      await expect($fetch('/api/ebs/data')).rejects.toMatchObject({ statusCode: 401 })
+      await expect($fetch('/api/ebs/data')).rejects.toMatchObject({ status: 401 })
     })
 
     it('contains default headers for OPTIONS requests', async () => {
@@ -56,7 +56,7 @@ describe('production', () => {
             expect(headers.get('access-control-allow-origin')).toBe('https://test.ext-twitch.tv')
           },
         }),
-      ).rejects.toMatchObject({ statusCode: 401 })
+      ).rejects.toMatchObject({ status: 401 })
     })
   })
 })

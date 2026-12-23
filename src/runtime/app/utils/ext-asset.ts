@@ -5,7 +5,7 @@ export const extAsset = (path: string) => {
   if (import.meta.dev || import.meta.envName !== 'twitchExt') return assetPath.value
 
   if (import.meta.client) {
-    const basePath = new URL('..', import.meta.url)
+    const basePath = new URL(/* @vite-ignore */ '..', import.meta.url)
     assetPath.value = basePath.pathname + path.replace(/^\//, '')
   }
   else {

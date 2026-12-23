@@ -1,5 +1,4 @@
-import { defineEventHandler } from 'h3'
-import { createError } from '#imports'
+import { createError, defineEventHandler } from 'nuxt/server'
 import { verifyTwitchExtension } from '../../../../../../src/runtime/server/utils/verify'
 
 export default defineEventHandler(async (event) => {

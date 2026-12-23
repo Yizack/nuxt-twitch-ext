@@ -222,8 +222,8 @@ Server:
 
 - `verifyTwitchExtension(event)` verifies the Twitch JWT token for your extension, returning the
   verified payload or `null` if the verification fails.
-- `verifyTwitchTransaction(event, receipt)` verifies a Bits transaction receipt for your extension,
-  returning the verified payload or `null` if the verification fails.
+- `verifyTwitchTransaction(receipt, options?)` verifies a Bits transaction receipt for your
+  extension, returning the verified payload or `null` if the verification fails.
 
 ## Working with the EBS
 

@@ -58,7 +58,7 @@ describe('development', () => {
   describe('ebs', () => {
     it('returns 401 for unauthorized requests', async () => {
       // unauthorized missing extension token in test
-      await expect($fetch('/api/ebs/data')).rejects.toMatchObject({ statusCode: 401 })
+      await expect($fetch('/api/ebs/data')).rejects.toMatchObject({ status: 401 })
     })
   })
 })

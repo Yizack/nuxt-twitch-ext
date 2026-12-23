@@ -1,3 +1,5 @@
+import { createError, defineEventHandler } from 'nuxt/server'
+
 export default defineEventHandler(async (event) => {
   const payload = await verifyTwitchExtension(event)
 

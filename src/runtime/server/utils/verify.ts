@@ -1,15 +1,14 @@
 import { Buffer } from 'node:buffer'
 import { type JWTVerifyOptions, jwtVerify } from 'jose'
-import { type H3Event, getHeader } from 'h3'
-import { useRuntimeConfig } from '#imports'
+import { type RequestEvent, useRuntimeConfig } from 'nuxt/server'
 import type {} from '../../types/twitch-jwt'
 
-export const verifyTwitchExtension = async (event: H3Event, options?: JWTVerifyOptions) => {
-  const token = getHeader(event, 'Authorization')?.replace('Bearer ', '')
+export const verifyTwitchExtension = async (event: RequestEvent, options?: JWTVerifyOptions) => {
+  const token = event.req.headers.get('Authorization')?.replace('Bearer ', '')
 
   if (!token) return null
 
-  const { twitchExt } = useRuntimeConfig(event)
+  const { twitchExt } = useRuntimeConfig()
   const key = Buffer.from(twitchExt.secretKey, 'base64')
 
   try {
@@ -26,11 +25,10 @@ export const verifyTwitchExtension = async (event: H3Event, options?: JWTVerifyO
 }
 
 export const verifyTwitchTransaction = async (
-  event: H3Event,
   receipt: Twitch.ext.BitsTransaction['transactionReceipt'],
   options?: JWTVerifyOptions,
 ) => {
-  const { twitchExt } = useRuntimeConfig(event)
+  const { twitchExt } = useRuntimeConfig()
   const key = Buffer.from(twitchExt.secretKey, 'base64')
 
   try {

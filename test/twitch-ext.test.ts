@@ -40,7 +40,7 @@ describe('twitch-ext', () => {
     })
 
     it('rejects requests for non-extension pages', async () => {
-      await expect($fetch('/index.html')).rejects.toMatchObject({ statusCode: 404 })
+      await expect($fetch('/index.html')).rejects.toMatchObject({ status: 404 })
     })
 
     it('loads Nuxt state from panel-nuxt-state.js', async () => {
@@ -67,7 +67,7 @@ describe('twitch-ext', () => {
     })
 
     it('rejects requests for non-extension pages', async () => {
-      await expect($fetch('/index.html')).rejects.toMatchObject({ statusCode: 404 })
+      await expect($fetch('/index.html')).rejects.toMatchObject({ status: 404 })
     })
 
     it('loads Nuxt state from config-nuxt-state.js', async () => {
@@ -86,7 +86,7 @@ describe('twitch-ext', () => {
     const panelHtml = await $fetch('/panel.html')
     expect(panelHtml).toContain('href="/unlisted"')
     expect(panelHtml).toContain('Unlisted Page')
-    await expect($fetch('/unlisted.html')).rejects.toMatchObject({ statusCode: 404 })
+    await expect($fetch('/unlisted.html')).rejects.toMatchObject({ status: 404 })
   })
 
   it('includes referenced app assets and project public files', async () => {
