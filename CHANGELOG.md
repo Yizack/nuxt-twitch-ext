@@ -1,6 +1,38 @@
 # Changelog
 
 
+## v0.3.0
+
+[compare changes](https://github.com/Yizack/nuxt-twitch-ext/compare/v0.2.11...v0.3.0)
+
+### 🚀 Enhancements
+
+- **nuxt:** ⚠️  Add Nuxt 5 and Nitro 3 support ([8c11837](https://github.com/Yizack/nuxt-twitch-ext/commit/8c11837))
+
+### 🩹 Fixes
+
+- Align with updated Nuxt and H3 APIs ([6c55350](https://github.com/Yizack/nuxt-twitch-ext/commit/6c55350))
+
+### 📖 Documentation
+
+- **readme:** Insert presentation image ([1e720b7](https://github.com/Yizack/nuxt-twitch-ext/commit/1e720b7))
+
+### 🏡 Chore
+
+- Reformat files ([97ce601](https://github.com/Yizack/nuxt-twitch-ext/commit/97ce601))
+
+### 🤖 CI
+
+- Update checkout action to v7 ([b0c26bd](https://github.com/Yizack/nuxt-twitch-ext/commit/b0c26bd))
+
+#### ⚠️ Breaking Changes
+
+- **nuxt:** ⚠️  Add Nuxt 5 and Nitro 3 support ([8c11837](https://github.com/Yizack/nuxt-twitch-ext/commit/8c11837))
+
+### ❤️ Contributors
+
+- Yizack Rangel ([@Yizack](https://github.com/Yizack))
+
 ## v0.2.11
 
 [compare changes](https://github.com/Yizack/nuxt-twitch-ext/compare/v0.2.10...v0.2.11)
