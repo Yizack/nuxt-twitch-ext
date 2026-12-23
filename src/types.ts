@@ -1,4 +1,4 @@
-import type { HTTPHeaderName, HTTPMethod } from 'nitro/h3'
+import type { HTTPMethod } from 'h3'
 
 export interface NuxtTwitchExtOptions {
   /**
@@ -71,7 +71,7 @@ export interface NuxtTwitchExtOptions {
        *
        * @default ["Content-Type", "Authorization"]
        */
-      allowHeaders?: HTTPHeaderName[]
+      allowHeaders?: string[]
     }
   }
 }

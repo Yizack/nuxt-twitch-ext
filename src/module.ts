@@ -125,7 +125,9 @@ export default defineNuxtModule<NuxtTwitchExtOptions>({
       nuxt.options.features.inlineStyles = false
       nuxt.options.experimental.entryImportMap = false
       nuxt.options.experimental.payloadExtraction = false
-      nuxt.options.experimental.renderJsonPayloads = false
+      if ('renderJsonPayloads' in nuxt.options.experimental) {
+        nuxt.options.experimental.renderJsonPayloads = false
+      }
 
       nuxt.options.nitro ||= {}
       nuxt.options.nitro.prerender ||= {}
@@ -140,7 +142,6 @@ export default defineNuxtModule<NuxtTwitchExtOptions>({
         nuxt.options.prerender.ignore.push('/index.html')
       }
 
-      nuxt.options.vite ||= {}
       nuxt.options.vite.build ||= {}
       nuxt.options.vite.build.rolldownOptions ||= {}
       nuxt.options.vite.build.rolldownOptions.output = {
